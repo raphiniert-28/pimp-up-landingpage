@@ -64,7 +64,7 @@ Jede Interaktion zahlt auf das eine Ziel ein: die Terminanfrage. Kein Effekt nur
 - Mobile first, Inhalt max. 1200 px breit
 - Abstände nur im 8-px-System (8, 16, 24, 32, 48, 64, 80, 96)
 - 2 Schriften: Space Grotesk (Überschriften), Inter (Text); Fließtext ≥ 16 px, Zeilenhöhe 1,5, Typo-Skala 1,25
-- Tannengrün `#1E4D2B` nur für Buttons/CTAs, Senfgelb `#E3A72F` als Akzent und Fokus; Kontrast WCAG 2.2 AA
+- Farbpalette: Primär Tanne `#234E46` (Buttons, Links, dunkle Flächen), Sekundär Salbei `#94B3A6` (Linien, Punkte, ruhige Flächen), Akzent Apricot `#F4A261` (Haupt-CTA im Hero, Fokus – sparsam); Kontrast WCAG 2.2 AA
 - Eine H1, einheitlicher Button-Stil
 - Klickflächen ≥ 44 × 44 px, sichtbarer Fokus, alles per Tastatur bedienbar
 - Alle Farben, Abstände und Schriftgrößen als Design-Tokens in `css/styles.css` (`:root`)

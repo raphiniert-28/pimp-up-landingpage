@@ -44,7 +44,7 @@
 
   function paintFill(input) {
     const p = ((input.value - input.min) / (input.max - input.min)) * 100;
-    input.style.setProperty('--fill', 'linear-gradient(to right, #E3A72F 0%, #E3A72F ' + p + '%, rgba(255,255,255,0.28) ' + p + '%, rgba(255,255,255,0.28) 100%)');
+    input.style.setProperty('--fill', 'linear-gradient(to right, #F4A261 0%, #F4A261 ' + p + '%, rgba(255,255,255,0.28) ' + p + '%, rgba(255,255,255,0.28) 100%)');
   }
   function calc() {
     const sales = Number(rSales.value), profit = Number(rProfit.value), cost = Number(rCost.value);
