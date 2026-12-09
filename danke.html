@@ -7,6 +7,13 @@
   <title>Danke für Ihre Anfrage | Hofkasten</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <style id="sticky-footer">
+    /* Footer immer unten, auch wenn die Seite kürzer als der Bildschirm ist */
+    html, body { height: 100%; }
+    body { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 0; margin: 0; }
+    body > main { flex: 1 0 auto; }
+    body > footer { flex-shrink: 0; }
+  </style>
 </head>
 <body class="page--short">
 <header class="header">
