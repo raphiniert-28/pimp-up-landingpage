@@ -44,12 +44,12 @@ Quelle: Ubersuggest, Österreich, Deutsch, 17.11.2026.
 | --- | --- | --- | --- |
 | 1 | Hero | Verkaufsautomat kaufen – Ihr Hofladen, rund um die Uhr geöffnet | Nutzen in einem Satz, Buttons „Beratungstermin anfragen“ + „Anrufen“ |
 | 2 | Nutzen | Verkauf ohne Personal – was ein Automat Ihnen bringt | 4 Kacheln: rund um die Uhr · keine Zeit an der Kassa · neue Kunden · eigenes Design |
-| 3 | Angebot | Hofladen-Automat und Fleischautomat – nach Maß | 3 Modelle als Slider, „ab“-Preis zzgl. USt. |
-| 4 | Rechner | Ab wann rechnet sich Ihr Automat? | 3 Schieberegler, Ergebnis live |
+| 3 | Angebot | Welche Verkaufsautomaten gibt es für Hofladen und Metzgerei? | 3 Modelle: ab 4.990 / 6.490 / 7.490 € (Richtpreise zzgl. USt.) |
+| 4 | Rechenbeispiel | Ab wann rechnet sich ein Verkaufsautomat? | 300 € ÷ 2 € = 150 Verkäufe/Monat ≈ 5 pro Tag |
 | 5 | Ablauf | So kommt der Automat zu Ihnen | Beratung → Angebot → Aufstellung → Service |
 | 6 | Vertrauen | Ihr Ansprechpartner aus der Region | Foto, Name, Telefon, E-Mail |
 | 7 | FAQ | Häufige Fragen zum Verkaufsautomaten | 5 Fragen (= unsere GEO-Fragen) |
-| 8 | Formular | Beratungstermin anfragen | 3 Schritte: Produkte (Mehrfachauswahl) → Standort → Kontakt |
+| 8 | Formular | Beratungstermin anfragen | Produkte (Mehrfachauswahl), Standort, Kontakt |
 | – | Footer | – | Impressum, Datenschutz, Cookie-Einstellungen |
 | – | Danke-Seite | Danke, Ihre Anfrage ist da! | Rückruf in 2 Werktagen, zählt in GA4 als Conversion |
 
@@ -73,43 +73,48 @@ Jede Interaktion zahlt auf das eine Ziel ein: die Terminanfrage. Kein Effekt nur
 **Interaktive Elemente**
 
 - Sticky Header mit CTA; am Handy fixe Leiste „Anrufen“ + „Termin anfragen“
-- Modell-Slider: wischt beim Klick seitlich weiter, Punkte-Navigation, Pfeiltasten, Swipe am Handy
-- Rentabilitätsrechner mit Live-Ergebnis
-- Formular in 3 Schritten: Auswahl-Kacheln, Fortschrittsbalken, Fehlermeldungen, kein Seiten-Reload
-- FAQ-Akkordeon mit `details`/`summary` (barrierefrei, funktioniert auch ohne JS)
+- 3 Modell-Karten mit Richtpreisen (am Handy wischbar)
+- Rechenbeispiel: ab wann sich ein Automat rechnet
+- Kurzes Formular mit Auswahl-Kacheln und Browser-Validierung
+- FAQ-Akkordeon mit `details`/`summary`
 - Eindeutige IDs für alle CTAs (für GA4-Events und den A/B-Test)
 
 ---
 
 ## Technik
 
+**Nur HTML und CSS – kein JavaScript** (Vorgabe der Hochschule).
+
 ```
-index.html      Landingpage
-danke.html      Danke-Seite nach der Anfrage
-css/styles.css  Styles + Design-Tokens
-js/main.js      Slider, Rechner, FAQ, Formular (Vanilla JS, keine Abhängigkeiten)
+index.html        Landingpage
+danke.html        Danke-Seite nach der Anfrage (= Conversion für GA4)
+impressum.html    Impressum (Studentenprojekt-Vorlage)
+datenschutz.html  Datenschutzerklärung (Entwurf, Platzhalter ergänzen)
+css/styles.css    Alle Styles; Design-Tokens als CSS-Variablen in :root
 ```
 
-Kein Build-Schritt nötig. Lokal starten: `npx serve .` oder `python3 -m http.server`.
+Interaktion ohne JavaScript: Hover-/Fokus-Zustände, sanftes Scrollen, FAQ mit `details`/`summary`,
+Modell-Karten am Handy als wischbare Reihe (`scroll-snap`), Formular-Kacheln als gestylte
+Checkboxen/Radio-Buttons (`:has(:checked)`), Prüfung der Pflichtfelder durch den Browser (`required`, `pattern`).
+FAQ als strukturierte Daten per Microdata (reines HTML).
+
+Formular im Demo-Modus: `action="danke.html"`, persönliche Felder ohne `name`, damit keine Daten in der URL landen.
+Später: `action="[FORMULAR-DIENST-URL]" method="post"` und `name`-Attribute ergänzen.
 
 ### Online stellen mit GitHub Pages
 
 1. Settings → Pages → Source: „Deploy from a branch“, Branch `main`, Ordner `/ (root)`
 2. Nach ca. 1 Minute erreichbar unter `https://<user>.github.io/<repo>/`
-3. Eigene Domain: Settings → Pages → Custom domain, HTTPS aktivieren
-
----
 
 ## Offene Punkte
 
 Platzhalter im Code sind in eckigen Klammern markiert, z. B. `[PREIS]`.
 
 - [ ] Firmenname final + Marken- und Domaincheck (see.ip, TMview)
-- [ ] Preise für Outdoor- und Fleisch-Modell (`[PREIS]`)
 - [ ] Ansprechperson: `[NAME]`, `[ROLLE]`, `[TELEFON]`, `[E-MAIL]`, `[TEAM-E-MAIL]`
 - [ ] Fotos 1, 3, 4, 5, 7 laut Fotoliste – nur eigene, lizenzierte oder freigegebene Bilder
-- [ ] `impressum.html` und `datenschutz.html` anlegen
-- [ ] Formular an einen Dienst anbinden (POST, keine Daten in der URL) – TODO in `js/main.js`
+- [ ] Platzhalter in `impressum.html` und `datenschutz.html` ergänzen
+- [ ] Formular an einen Dienst anbinden (POST, keine Daten in der URL) – Hinweis im Kommentar in `index.html`
 - [ ] Google Fonts lokal hosten (DSGVO)
 - [ ] Cookie-Banner, der GA4 bis zur Zustimmung blockiert
 - [ ] GA4 einrichten, Danke-Seite als Conversion
